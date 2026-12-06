@@ -1,0 +1,25 @@
+# Exact UTIs: supertypes don't cascade; [extensions] is buggy in infat 3.1.2
+[types]
+"public.zip-archive"             = "MacPacker"           # .zip
+"org.7-zip.7-zip-archive"        = "MacPacker"           # .7z
+"public.tar-archive"             = "MacPacker"           # .tar
+"org.gnu.gnu-zip-archive"        = "MacPacker"           # .gz
+"org.gnu.gnu-zip-tar-archive"    = "MacPacker"           # .tgz
+"org.tukaani.xz-archive"         = "MacPacker"           # .xz
+"org.tukaani.tar-xz-archive"     = "MacPacker"           # .txz
+"public.bzip2-archive"           = "MacPacker"           # .bz2
+"public.tar-bzip2-archive"       = "MacPacker"           # .tbz2
+
+"public.plain-text"              = "Visual Studio Code"  # .txt
+"public.json"                    = "Visual Studio Code"  # .json
+"public.yaml"                    = "Visual Studio Code"  # .yaml .yml
+"public.xml"                     = "Visual Studio Code"  # .xml
+"com.netscape.javascript-source" = "Visual Studio Code"  # .js
+"public.mpeg-2-transport-stream" = "Visual Studio Code"  # .ts
+
+"public.mpeg-4"                  = "IINA"                # .mp4
+"com.apple.quicktime-movie"      = "IINA"                # .mov
+"org.webmproject.webm"           = "IINA"                # .webm
+
+[schemes]
+http = "Helium" # also https and .html

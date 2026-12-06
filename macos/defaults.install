@@ -208,3 +208,8 @@ defaults write -g NSGlassTintAmount -float 0.8
 
 # Show menu bar background instead of wallpaper behind it
 # defaults write -g SLSMenuBarUseBlurredAppearance -bool true
+
+# Default apps per file type
+if command -v infat >/dev/null 2>&1; then
+  infat --robust --config "$HOME/.config/infat/config.toml" || echo "Warning: infat couldn't set default apps"
+fi

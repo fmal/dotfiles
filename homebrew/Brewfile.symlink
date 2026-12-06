@@ -47,6 +47,7 @@ brew 'pngpaste'
 brew 'zmx'
 brew 'autossh'
 brew 'mole'
+brew 'infat'
 brew 'borders', restart_service: true
 # Docker for mac
 brew 'colima'

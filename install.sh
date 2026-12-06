@@ -45,6 +45,9 @@ set_symlink "$DOTFILES/.config/rex/init.lua" "$HOME/.config/rex/init.lua"
 
 set_symlink "$DOTFILES/.config/bat" "$HOME/.config/bat"
 
+mkdir -p "$HOME/.config/infat"
+set_symlink "$DOTFILES/.config/infat/config.toml" "$HOME/.config/infat/config.toml"
+
 # JankyBorders (brew 'borders') runs bordersrc as its startup script
 mkdir -p "$HOME/.config/borders"
 set_symlink "$DOTFILES/.config/borders/bordersrc" "$HOME/.config/borders/bordersrc"
