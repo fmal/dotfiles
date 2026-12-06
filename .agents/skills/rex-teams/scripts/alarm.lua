@@ -1,33 +1,51 @@
--- rex do <skill>/scripts/alarm.lua in=1200 message="Check the deployment"
--- Use every=1800 to repeat. The target defaults to the calling agent.
-local lib = dofile(debug.getinfo(1, "S").source:gsub("^@", ""):match("^(.*[/\\])") .. "lib.lua")
-local a = rex.args
-local seconds = assert(a["in"] or a.every, "use in=SECONDS or every=SECONDS")
-assert(seconds > 0 and not (a["in"] and a.every), "use one positive interval")
-local message = tostring(assert(a.message, "message is required"))
-assert(not message:find("[\r\n]"), "the message must be one line")
+-- Set an alarm: a message to an agent, at a time or repeating.
+--
+--   rex do <skill>/scripts/alarm.lua in=SECONDS message='MESSAGE' [block=BLOCK]
+--   rex do <skill>/scripts/alarm.lua every=SECONDS message='MESSAGE' [block=BLOCK]
+--   rex do <skill>/scripts/alarm.lua list=true
+--   rex do <skill>/scripts/alarm.lua cancel=ID
+--
+-- every= is at least 10 seconds; in= is any positive number. BLOCK
+-- follows send.lua's name rule.
+-- The target defaults to the calling agent. Alarms reach this host only, so
+-- host=, like any argument not shown above, is refused. An alarm is a queued
+-- message with a time; the postman delivers it as it does every message, by
+-- the tick rule in ARCHITECTURE.md (Alarm). Like send.lua, this script
+-- writes nothing: the postman queues and cancels alarms.
+local dir = debug.getinfo(1, "S").source:gsub("^@", ""):match("^(.*[/\\])")
+local lib = dofile(dir .. "lib.lua")
+local postman = dofile(dir .. "postman.lua")
+local mail = postman.mail
+local a = lib.args("alarm.lua in=SECONDS|every=SECONDS message='MESSAGE' [block=BLOCK] | list=true | cancel=ID")
+local need = lib.need
 
-if not a.worker then
-  local from_session, from_block = lib.me()
-  local session, block = a.session or from_session, a.block or from_block
-  local header = session == from_session and block == from_block
-    and "[alarm you set] "
-    or lib.header(from_session, from_block)
-  lib.attach(session)
-  local alarm = lib.call("session.new_block", {
-    session_id = session,
-    label = "alarm: " .. message:sub(1, 40),
-    flavor = "com.superlogical.terminal.shell",
-    options = { command = { "rex", "do", "-s", session, "--fail-fast", lib.dir .. "alarm.lua",
-      "worker=true", "session=" .. session, "block=" .. block,
-      (a.every and "every=" or "in=") .. seconds, "message=" .. header .. message } },
-  })
-  print("alarm: " .. alarm.block_id)
+if a.list then
+  local _, me = lib.me()
+  for _, msg in ipairs(mail.list()) do
+    if (msg.at or msg.every) and msg.from.block == me then
+      print((msg.every and ("every " .. msg.every .. "s") or ("at " .. os.date("%H:%M:%S", msg.at)))
+        .. " to " .. msg.to.name .. ": " .. msg.id .. "; it says: " .. msg.text)
+    end
+  end
   return
 end
 
-lib.attach(a.session)
-local schedule = a.every and rex.every or rex.after
-schedule(seconds, function()
-  lib.paste_line(a.session, a.block, message)
-end)
+if a.cancel then
+  local _, me = lib.me()
+  postman.request("rex_teams.cancel", { id = tostring(a.cancel), from = me })
+  print("cancelled: " .. tostring(a.cancel))
+  return
+end
+
+local seconds = a["in"] or a.every
+need(seconds ~= nil and not (a["in"] and a.every), lib.usage)
+need(type(seconds) == "number" and seconds > 0, (a.every and "every" or "in") .. "= must be a positive number of seconds")
+-- Timers round to whole seconds, so a shorter repeat could lose a tick.
+need(not a.every or a.every >= 10, "every= must be at least 10 seconds")
+need(a.message ~= nil, lib.usage)
+local _, me = lib.me()
+local r = postman.request("rex_teams.post", { id = lib.id(), from = me, to = a.block and tostring(a.block) or me,
+  text = tostring(a.message), at = a["in"] and lib.from_now(a["in"]), every = a.every })
+-- Nobody hears that an alarm to yourself can't be delivered.
+local contract = r.block == me and "it arrives here" or "you'll hear back only if it can't be delivered"
+print("alarm set for " .. r.name .. ": " .. r.id .. "; " .. contract .. ". Cancel it with: alarm.lua cancel=" .. r.id)
