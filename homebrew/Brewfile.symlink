@@ -46,6 +46,7 @@ brew 'ffmpeg'
 brew 'pngpaste'
 brew 'zmx'
 brew 'autossh'
+brew 'mole'
 brew 'borders', restart_service: true
 # Docker for mac
 brew 'colima'
@@ -84,6 +85,8 @@ cask 'localsend'
 cask 'itsycal'
 cask 'flux-markdown'
 cask 'antinote'
+cask 'textream'
+cask 'macpacker'
 
 # Fonts
 cask 'font-jetbrains-mono'
