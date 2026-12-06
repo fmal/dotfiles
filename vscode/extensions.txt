@@ -6,7 +6,6 @@ arcanis.vscode-zipfs
 bierner.markdown-preview-github-styles
 bmewburn.vscode-intelephense-client
 bradgashler.htmltagwrap
-burkeholland.simple-react-snippets
 christian-kohler.npm-intellisense
 christian-kohler.path-intellisense
 christianalfoni.overmind-devtools-vscode
@@ -35,7 +34,6 @@ openai.chatgpt
 orta.vscode-jest
 phoenisx.cssvar
 pmndrs.pmndrs
-pnp.polacode
 sdras.night-owl
 stackbreak.comment-divider
 streetsidesoftware.code-spell-checker
