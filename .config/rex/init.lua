@@ -68,3 +68,14 @@ rex.mode("close-session", { exclusive = true })
 rex.bind("ctrl+cmd+w", "client.mode.enter", { name = "close-session", once = true })
 rex.bind("close-session/y", "session.close")
 rex.bind("close-session/n", "client.mode.exit")
+
+-- rex-teams: bring its postman back after a Rex restart. Exact command, once
+-- per path agents reach the skill by (~ only expands in rex.match.under).
+local home = os.getenv("HOME")
+if home then
+  local postman = {}
+  for _, skills in ipairs({ "/.claude/skills", "/.gemini/config/skills", "/.dotfiles/.agents/skills" }) do
+    postman[#postman + 1] = home .. skills .. "/rex-teams/scripts/postman.lua"
+  end
+  rex.set("resume.trust.rex-teams", { command = { "rex", "do", postman, "--args", "{}" } })
+end
