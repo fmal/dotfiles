@@ -1,0 +1,41 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+model=voiceink-refine-mini
+revision=22e0136f997b3025e7b7d64cf7b8de2d757a8533
+state_dir=${XDG_STATE_HOME:-$HOME/.local/state}/ollama
+revision_file=$state_dir/$model.revision
+
+# Wait for Ollama to start after brew bundle.
+curl -fsS --retry 29 --retry-delay 1 --retry-connrefused \
+  "${OLLAMA_HOST:-http://localhost:11434}/api/version" > /dev/null
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$state_dir"
+
+# Reuse the weights when only the prompt or parameters change.
+if grep -qx "$revision" "$revision_file" 2>/dev/null &&
+   ollama show "$model" &>/dev/null; then
+  model_source=$model
+else
+  hf download beingpax/VoiceInk-Refine-Mini \
+    --revision "$revision" \
+    --include '4bit/*' \
+    --local-dir "$tmp"
+  model_source=$tmp/4bit
+fi
+
+# Handy sends only the transcript, so Ollama supplies the system prompt.
+# num_predict ends a reply that repeats itself; without it Ollama never
+# stops, and Handy waits 60 s before it pastes the raw transcript.
+cat > "$tmp/Modelfile" <<EOF
+FROM $model_source
+SYSTEM Clean up this speech transcript: remove fillers and repetitions, apply spoken corrections and formatting. Return only the cleaned text in the same language.
+PARAMETER temperature 0.3
+PARAMETER num_ctx 8192
+PARAMETER num_predict 2048
+EOF
+
+ollama create "$model" -f "$tmp/Modelfile"
+echo "$revision" > "$revision_file"
