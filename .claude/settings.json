@@ -8,7 +8,6 @@
     "MAX_MCP_OUTPUT_TOKENS": "50000",
     "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1"
   },
-  "idleCompaction": false,
   "includeCoAuthoredBy": false,
   "permissions": {
     "allow": [],
@@ -62,7 +61,7 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "xhigh"
     },
     "claude-fable-5-2": {
       "effortLevel": "high"
@@ -70,6 +69,8 @@
   },
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
+  "idleCompaction": false,
+  "syncClaudeAiSkills": false,
   "terminalProgressBarEnabled": false,
   "voiceEnabled": false
 }
