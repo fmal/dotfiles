@@ -3,7 +3,6 @@ cask_args appdir: '/Applications'
 # Taps
 tap 'FelixKratz/formulae', trusted: { formula: 'borders' }
 tap 'coderabbitai/tap', trusted: { formula: 'git-gtr' }
-tap 'xykong/tap', trusted: { cask: 'flux-markdown' }
 tap 'neurosnap/tap', trusted: { formula: 'zmx' }
 
 # Binaries
@@ -85,7 +84,6 @@ cask 'legcord'
 cask 'transmission'
 cask 'localsend'
 cask 'itsycal'
-cask 'flux-markdown'
 cask 'antinote'
 cask 'textream'
 cask 'macpacker'
