@@ -8,6 +8,9 @@ defaults -currentHost write -g AppleFontSmoothing -int 1
 # Always show scrollbars
 defaults write NSGlobalDomain AppleShowScrollBars -string "Always"
 
+# Rex: override the global setting with automatic scrollbars
+defaults write com.superlogical.rex AppleShowScrollBars -string "Automatic"
+
 # Disable press-and-hold for keys in favor of key repeat
 defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
 
