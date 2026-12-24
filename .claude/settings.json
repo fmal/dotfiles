@@ -20,13 +20,18 @@
       "mcp__claude_ai_Canva",
       "mcp__claude_ai_ClickUp",
       "mcp__claude_ai_Data_and_Forecasts_MCP",
+      "mcp__claude_ai_DatoCMS_MCP",
       "mcp__claude_ai_Fabric_Core_MCP_Server",
       "mcp__claude_ai_Github",
       "mcp__claude_ai_HubSpot",
+      "mcp__claude_ai_Metricool_Social_Media_Management",
       "mcp__claude_ai_Mimir",
       "mcp__claude_ai_Miro",
+      "mcp__claude_ai_Mixpanel",
       "mcp__claude_ai_Optimeering_-_Production",
-      "mcp__claude_ai_Slack"
+      "mcp__claude_ai_Optimeering_-_Staging",
+      "mcp__claude_ai_Slack",
+      "mcp__claude_ai_Trello"
     ],
     "defaultMode": "auto"
   },
@@ -66,6 +71,9 @@
     },
     "claude-fable-5-2": {
       "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "xhigh"
     }
   },
   "autoMemoryEnabled": false,
