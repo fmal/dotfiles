@@ -98,6 +98,10 @@
 [include]
   path = ~/.gitconfig.local
 
+# settings for the main ~/.dotfiles checkout only
+[includeIf "gitdir:~/.dotfiles/.git"]
+  path = ~/.dotfiles/git/dotfiles.gitconfig
+
 [gtr "editor"]
   default = vscode
 [gtr "ai"]

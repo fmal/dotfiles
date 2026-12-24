@@ -1,0 +1,7 @@
+# Loaded by gitconfig.symlink for the main ~/.dotfiles checkout only, because
+# that's where Codex's live config is. Don't load it anywhere else: any cloned
+# repo could then use the filter to plant its own Codex approvals.
+[filter "codex-state"]
+  clean = ~/.dotfiles/git/codex-state-filter clean
+  smudge = ~/.dotfiles/git/codex-state-filter smudge
+  required = true

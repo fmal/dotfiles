@@ -1,0 +1,28 @@
+#!/bin/sh
+# Git filter for .codex/config.toml. Codex saves trusted projects and hook
+# approvals in there, and this repo is public.
+#   clean:  strip them from what git stores, and save them locally
+#   smudge: add them back when git rewrites the file
+set -eu
+live=$HOME/.codex/config.toml
+saved=$HOME/.codex/config-state.toml
+
+# 1 = Codex's state tables, 0 = everything else
+tables() {
+  awk -v want="$1" '/^[[]/ {state = /^[[](projects|hooks[.]state)[].]/} state + 0 == want'
+}
+
+if [ "$1" = clean ]; then
+  settings=$(tables 0)
+  # Save from the live file: stdin can be another version, such as the one
+  # VS Code builds to stage selected lines
+  if [ -e "$live" ]; then
+    # Swap in a complete file, so nothing ever reads a half-written one
+    tables 1 < "$live" > "$saved.$$"
+    mv "$saved.$$" "$saved"
+  fi
+  printf '%s\n' "$settings"
+else
+  cat
+  if [ -s "$saved" ]; then echo; cat "$saved"; fi
+fi
