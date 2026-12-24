@@ -1,4 +1,5 @@
 #!/usr/bin/env zsh
+set -euo pipefail
 
 if command -v claude &> /dev/null; then
   echo "Claude Code is already installed: skipping install."

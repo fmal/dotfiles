@@ -98,7 +98,11 @@ run_installer "$DOTFILES/homebrew/homebrew.install"
 # brew's binaries (code)
 load_brew_env
 installers=($DOTFILES/**/*.install(D))
-for installer (${installers:#$DOTFILES/homebrew/homebrew.install}) run_installer "$installer"
+# One failing installer must not skip the rest; failures are reported at the end
+failed=()
+for installer (${installers:#$DOTFILES/homebrew/homebrew.install}) {
+  run_installer "$installer" || failed+=("${installer#$DOTFILES/}")
+}
 
 # Ghostty's terminfo lives in its app bundle, which only Ghostty's own shells
 # search. Copy it to ~/.terminfo so SSH sessions recognize TERM=xterm-ghostty.
@@ -113,3 +117,5 @@ fi
 if [[ ! -f $HOME/.hushlogin ]]; then
   touch "$HOME/.hushlogin"
 fi
+
+(( ! $#failed )) || die "Failed installers: $failed"
