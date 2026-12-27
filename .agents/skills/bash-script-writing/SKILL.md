@@ -86,7 +86,6 @@ main "$@"
 - **Name clearly**: Verb-based names (`setup_directory`, `validate_config`)
 - **One purpose**: If you need "and" to describe it, split it
 - **Log progress**: Start with `log "..."`, end with status
-- **Keep focused**: 5-20 lines per function
 - **Group with section headers**: Use `####` dividers between logical groups
 
 ## Code Quality

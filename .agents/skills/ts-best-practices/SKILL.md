@@ -5,7 +5,7 @@ description: TypeScript type-safety rules. Use when reading or editing any .ts o
 
 # Type Safety
 
-This project's TypeScript policy. Apply when writing or reviewing TypeScript.
+Default TypeScript policy. Apply when writing or reviewing TypeScript; where a repository's own conventions or lint rules differ, follow the repository.
 
 | Rule | Summary |
 |------|---------|
