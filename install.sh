@@ -28,6 +28,9 @@ set_symlink "$DOTFILES/.config/gh/config.yml" "$HOME/.config/gh/config.yml"
 mkdir -p "$HOME/.config/mise"
 set_symlink "$DOTFILES/.config/mise/config.toml" "$HOME/.config/mise/config.toml"
 
+mkdir -p "$HOME/.config/worktrunk"
+set_symlink "$DOTFILES/.config/worktrunk/config.toml" "$HOME/.config/worktrunk/config.toml"
+
 # ssh: generic client config only; host blocks live in ~/.ssh/config.local (untracked)
 mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
 set_symlink "$DOTFILES/ssh/config" "$HOME/.ssh/config"

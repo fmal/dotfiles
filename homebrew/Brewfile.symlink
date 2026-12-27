@@ -2,7 +2,6 @@ cask_args appdir: '/Applications'
 
 # Taps
 tap 'FelixKratz/formulae', trusted: { formula: 'borders' }
-tap 'coderabbitai/tap', trusted: { formula: 'git-gtr' }
 tap 'neurosnap/tap', trusted: { formula: 'zmx' }
 
 # Binaries
@@ -13,7 +12,7 @@ brew 'fzf'
 brew 'git'
 brew 'gh'
 brew 'lazygit'
-brew 'git-gtr'
+brew 'worktrunk'
 brew 'jq'
 brew 'yq'
 brew 'fd'

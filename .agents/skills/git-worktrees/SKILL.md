@@ -5,9 +5,11 @@ description: Use when creating or removing git worktrees.
 
 # Git worktrees
 
-Use `git gtr` for worktrees: on top of `git worktree`, it applies the repo's `.gtrconfig`, which copies env files and runs install hooks. Flags: `git gtr help <command>`.
+Use Worktrunk (`wt`) for worktrees: on top of `git worktree`, it runs each repo's setup, such as copying env files and installing dependencies. Flags: `wt <command> --help`.
 
-- Create with `git gtr new <branch> --porcelain` and work in the returned `path`. It branches from the fetched default branch, not HEAD; for a variant of the current branch, add `--from-current --no-fetch`.
-- A non-zero exit can leave the worktree behind; report the path stderr names.
-- If `hook_status` is `skipped-untrusted` or `partial`, setup did not run: ask the user to review `.gtrconfig` and run `git gtr trust`.
-- Remove with `git gtr rm <branch>` when asked, then `git branch -d <branch>`; if git refuses, keep the branch and say so. Use `--force`, `--delete-branch` or `git gtr clean` only on request.
+- Create with `wt new <branch> --no-cd --format=json`. It branches from the fetched default branch; to branch from the current one, use `wt switch --create <branch> --base=@` with the same flags.
+- For a branch that already exists, run `git fetch origin <branch>`, then `wt switch <branch> --no-cd --format=json`. For a PR, use `wt switch pr:<number>` with the same flags.
+- Work in the returned `path`. If `action` is `created` but the output has no `Running pre-start` line, no setup ran: install the dependencies yourself.
+- A non-zero exit can leave the worktree behind without its setup; report the returned `path` and the hook's error.
+- If `wt` says the repo's hooks need approval, ask the user to review them and run `wt config approvals add`. Its error suggests `--yes`, which skips that review.
+- Remove with `wt remove <branch> --delete-branch` when asked. It deletes the branch only if it is merged; if it keeps the branch, say so. Use `--force` or `-D` only on request.

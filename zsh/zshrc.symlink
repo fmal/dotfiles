@@ -103,12 +103,7 @@ if command -v starship &> /dev/null; then
   precmd() { precmd() { print '' } }
 fi
 
-if command -v git-gtr &> /dev/null; then
-  # Source gtr's own cached init (named after the --as function); regenerate
-  # when missing or older than the installed gtr (Cellar dir), so upgrades
-  # refresh it. rm first: gtr reuses a cache whose stamp still matches.
-  _gtr_init="${XDG_CACHE_HOME:-$HOME/.cache}/gtr/init-gwtr.zsh"
-  [[ $_gtr_init -nt ${commands[git-gtr]:A:h:h} ]] ||
-    { rm -f $_gtr_init; git gtr init zsh --as gwtr >/dev/null }
-  source $_gtr_init; unset _gtr_init
+if command -v wt &> /dev/null; then
+  # lets `wt` change this shell's directory
+  eval "$(wt config shell init zsh)"
 fi

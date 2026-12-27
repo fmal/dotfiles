@@ -1,0 +1,13 @@
+# Worktrunk (wt) user config. Docs: https://worktrunk.dev/config/
+
+worktree-path = "{{ repo_path }}/../{{ repo }}-worktrees/{{ branch | sanitize }}"
+
+[remove]
+# Otherwise `wt step prune` deletes every merged branch, even ones without a
+# worktree, such as a local master or release branch
+delete-branch = false
+
+[aliases]
+# `wt switch --create` branches from the local default branch, which may be stale.
+# Fetches every branch so that wt warns when <branch> already exists on the remote.
+new = "git fetch --quiet {{ remote }} && wt switch --create --base {{ remote }}/{{ default_branch }} {{ args }}"

@@ -102,11 +102,6 @@
 [includeIf "gitdir:~/.dotfiles/.git"]
   path = ~/.dotfiles/git/dotfiles.gitconfig
 
-[gtr "editor"]
-  default = vscode
-[gtr "ai"]
-  default = claude
-
 [credential "https://github.com"]
   helper =
   helper = !gh auth git-credential
