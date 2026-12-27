@@ -151,16 +151,6 @@
       "sourceUrl": "https://github.com/oxc-project/oxc.git",
       "updatedAt": "2026-12-04T17:03:37.246Z"
     },
-    "okf-open-knowledge-format": {
-      "commit": "de8a12dcdd657e2c36eeea2c090c03d101055acb",
-      "installedAt": "2026-07-05T11:22:53.009Z",
-      "skillFolderHash": "6a83b81bc4d5b0371d1b46f822465c39709f00ed",
-      "skillPath": "skills/okf-open-knowledge-format/SKILL.md",
-      "source": "fabricioctelles/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/fabricioctelles/skills.git",
-      "updatedAt": "2026-12-04T17:03:37.516Z"
-    },
     "opensrc": {
       "installedAt": "2026-05-16T12:21:50.789Z",
       "skillFolderHash": "0584838f454836cf26b7170348df5e266a7c2a79",
