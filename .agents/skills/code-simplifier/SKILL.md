@@ -51,8 +51,7 @@ Simplify the code at `$ARGUMENTS`. If no target is specified, use code modified 
 1. Read and understand the specified code: what calls it, what it calls, its edge cases. Before deleting anything that looks unnecessary, apply Chesterton's Fence - check git blame or callers for why it exists; an odd-looking guard may cover a real case the types don't show
 2. Identify opportunities to improve elegance and consistency
 3. Verify functionality is unchanged by running the relevant tests, build, and type check - if an assertion must change to pass, revert that simplification
-4. Verify the refined code is simpler and more maintainable
-5. Report in one to three sentences: what changed, anything flagged but left alone, and which of its changes no test covers. Do not narrate every edit
+4. Report in one to three sentences: what changed, anything flagged but left alone, and which of its changes no test covers. Do not narrate every edit
 
 ## Examples
 

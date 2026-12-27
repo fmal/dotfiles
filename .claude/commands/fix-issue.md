@@ -15,7 +15,7 @@ Follow these steps:
 2. Understand the problem described in the issue
 3. Ask me for clarification on any questions you might have
 4. Search the codebase for relevant files to understand the context
-5. Think harder about how to break the issue down into a series of small, manageable tasks
+5. Break the issue down into a series of small, manageable tasks
 6. Document your plan
    - Include the issue name in the plan filename
    - Include a link to the issue in the plan

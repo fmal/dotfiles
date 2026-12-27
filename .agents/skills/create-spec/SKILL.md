@@ -7,7 +7,7 @@ argument-hint: <feature description>
 
 # Create Spec
 
-Synthesize what you already know — from the argument, conversation, or codebase — into a spec (you may know this document as a PRD), then submit it as a GitHub issue. Do NOT interview the user.
+Synthesize what you already know — from the argument, conversation, or codebase — into a spec (you may know this document as a PRD), then submit it as a GitHub issue. Do NOT interview the user beyond the single check in step 2.
 
 If there's no prior conversation, plan, or argument to synthesize from, stop and ask the user to provide context.
 
@@ -19,7 +19,7 @@ If there's no prior conversation, plan, or argument to synthesize from, stop and
 
    A deep module (as opposed to a shallow module) encapsulates a lot of functionality behind a simple, testable interface that rarely changes.
 
-   Check with the user that these modules match their expectations. Check with the user which modules they want tests written for.
+   Then check once with the user, in a single message: list the modules, say which ones you propose to write tests for, and wait for their answer.
 
 3. **Write the spec** using the template below and submit it as a GitHub issue via `gh issue create`. If the working directory is not a GitHub repo, or `gh` is not authenticated, write the spec to `SPEC.md` in the working directory instead and tell the user why you fell back.
 
@@ -37,15 +37,13 @@ The solution to the problem, from the user's perspective.
 
 ## User Stories
 
-A LONG, numbered list of user stories. Each user story should be in the format:
+A numbered list of user stories that covers every actor and behaviour in scope. Each user story should be in the format:
 
 1. As an <actor>, I want a <feature>, so that <benefit>
 
 <user-story-example>
 1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
 </user-story-example>
-
-This list should be extremely extensive and cover all aspects of the feature.
 
 ## Definition of Done
 
