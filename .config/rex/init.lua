@@ -83,3 +83,6 @@ end
 -- https://github.com/Entwining/rex-plugins at 4158f51
 require("quote_selection")
 rex.bind("shift+cmd+r", "quote_selection")
+
+-- Reopen rexboard after a Rex restart (only if started without flags).
+rex.set("resume.trust.rexboard", { command = { "rexboard" }, detect = true })
