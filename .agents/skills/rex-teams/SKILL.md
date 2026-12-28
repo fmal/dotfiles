@@ -69,7 +69,7 @@ Teammates are the labeled tabs and panes in your session not marked `↳`.
 rex do <skill>/scripts/team.lua
 ```
 
-It prints `you: <name>` for you, and `agent: <name>; message it with: <command>` for each other agent. Put your text in place of `<message>` and run the command. Indented lines, such as `status: working`, `idle` or `blocked`, belong to the agent above them. Your own address is `$REX_BLOCK` (`$env:REX_BLOCK` in PowerShell).
+It prints `you: <name>` for you, and `agent: <name>; message it with: <command>` for each other agent. Put your text in place of `<message>` and run the command. Indented lines, such as `status: working`, `idle`, `blocked`, `error` or `exited`, belong to the agent above them. A subagent that shows `error` or `exited` has stopped, so don't wait for its report. Your own address is `$REX_BLOCK` (`$env:REX_BLOCK` in PowerShell).
 
 To reply to a message, run the command in its header, with your text in place of `<reply>`. Its `host=` is the sender's host ID, so it runs as printed on any host.
 
