@@ -79,3 +79,7 @@ if home then
   end
   rex.set("resume.trust.rex-teams", { command = { "rex", "do", postman, "--args", "{}" } })
 end
+
+-- https://github.com/Entwining/rex-plugins at 4158f51
+require("quote_selection")
+rex.bind("shift+cmd+r", "quote_selection")
