@@ -3,6 +3,7 @@ cask_args appdir: '/Applications'
 # Taps
 tap 'FelixKratz/formulae', trusted: { formula: 'borders' }
 tap 'neurosnap/tap', trusted: { formula: 'zmx' }
+tap 'vanducng/tap', trusted: { formula: 'rexboard' }
 
 # Binaries
 brew 'antidote'
@@ -45,6 +46,7 @@ brew 'hf'
 brew 'ollama', restart_service: :changed
 brew 'pngpaste'
 brew 'zmx'
+brew 'rexboard'
 brew 'autossh'
 brew 'mole'
 brew 'infat'
