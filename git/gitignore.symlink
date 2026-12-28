@@ -23,3 +23,5 @@ fnox.local.toml
 .playwright-cli/
 
 **/.claude/.cc-writes/
+
+**/.claude/settings.local.json
