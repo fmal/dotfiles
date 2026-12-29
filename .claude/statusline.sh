@@ -2,7 +2,8 @@
 # Claude Code status line: model effort · ctx% (tokens at $cost) · dir on branch
 # Reads the session JSON from stdin: https://code.claude.com/docs/en/statusline
 
-IFS=$'\t' read -r current_dir model_name usage_pct context_tokens context_limit session_cost effort < <(
+# \x1f, not a tab: read merges consecutive tabs, so an empty field would shift the rest
+IFS=$'\x1f' read -r current_dir model_name usage_pct context_tokens context_limit session_cost effort < <(
   jq -r '[
     .workspace.current_dir,
     .model.display_name,
@@ -11,7 +12,7 @@ IFS=$'\t' read -r current_dir model_name usage_pct context_tokens context_limit 
     (.context_window.context_window_size // 0),
     (.cost.total_cost_usd // 0),
     (.effort.level // "")
-  ] | @tsv'
+  ] | join("\u001f")'
 )
 
 RED=$'\033[31m' GREEN=$'\033[32m' YELLOW=$'\033[33m' BLUE=$'\033[34m'
@@ -26,6 +27,8 @@ format_tokens() {
   fi
 }
 
+CIRCLES=(○ ◔ ◑ ◕ ●)
+
 status_line="${YELLOW}${model_name}${NC}"
 [[ -n $effort ]] && status_line+=" ${effort}"
 
@@ -33,8 +36,9 @@ if (( context_limit > 0 )); then
   (( usage_pct >= 70 )) && ctx_color=$RED || ctx_color=$GREEN
   # used_percentage is relative to the auto-compact window, not context_window_size
   details=$(format_tokens "$context_tokens")
+  circle=${CIRCLES[((usage_pct > 88 ? 88 : usage_pct) + 12) / 25]}
   [[ $session_cost != 0 ]] && printf -v details '%s at $%.2f' "$details" "$session_cost"
-  status_line+=" ${SEP} ${ctx_color}${usage_pct}%${NC} ${GRAY}(${details})${NC}"
+  status_line+=" ${SEP} ${ctx_color}${circle} ${usage_pct}%${NC} ${GRAY}(${details})${NC}"
 fi
 
 status_line+=" ${SEP} ${BLUE}${current_dir##*/}${NC}"
