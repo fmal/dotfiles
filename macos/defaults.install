@@ -180,6 +180,10 @@ defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true
 defaults write com.apple.screensaver askForPassword -int 1
 defaults write com.apple.screensaver askForPasswordDelay -int 0
 
+# Allow Touch ID for sudo; unlike /etc/pam.d/sudo, sudo_local survives macOS updates
+[ -f /etc/pam.d/sudo_local ] ||
+  echo 'auth       sufficient     pam_tid.so' | sudo tee /etc/pam.d/sudo_local > /dev/null
+
 # Save screenshots to the desktop
 defaults write com.apple.screencapture location -string "${HOME}/Desktop"
 
