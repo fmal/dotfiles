@@ -102,6 +102,13 @@ sudo pmset -c sleep 0
 # Set machine sleep to 10 minutes on battery
 sudo pmset -b sleep 10
 
+# Limit battery charge to 80% to slow ageing (macOS 26.4+ accepts 80-100 in steps
+# of 5). The keys are undocumented; notifyutil tells the charging service to
+# reload them, otherwise it keeps using the old limit
+sudo defaults write com.apple.smartcharging.topoffprotection MCLFeatureState -int 1
+sudo defaults write com.apple.smartcharging.topoffprotection mclLimitValue -int 80
+sudo notifyutil -p com.apple.smartcharging.defaultschanged
+
 # Don’t automatically rearrange Spaces based on most recent use
 defaults write com.apple.dock mru-spaces -bool false
 
