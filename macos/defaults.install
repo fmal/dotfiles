@@ -25,6 +25,29 @@ defaults write NSGlobalDomain AppleAquaColorVariant -int 6
 defaults write NSGlobalDomain KeyRepeat -int 1
 defaults write NSGlobalDomain InitialKeyRepeat -int 10
 
+# Disable automatic spelling correction and capitalization
+defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
+defaults write NSGlobalDomain WebAutomaticSpellingCorrectionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
+
+# Disable a system keyboard shortcut: <id> <character code> <key code> <modifiers>
+disable_hotkey() {
+  defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$1" \
+    "<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>$2</integer><integer>$3</integer><integer>$4</integer></array><key>type</key><string>standard</string></dict></dict>"
+}
+
+# Turn off ⌘Space (Spotlight) and ⌥⌘Space (Finder search); Raycast replaces them
+disable_hotkey 64 32 49 1048576
+disable_hotkey 65 32 49 1572864
+
+# Turn off ⇧⌘3 and ⇧⌘4 (screenshots); Shottr replaces them
+disable_hotkey 28 51 20 1179648
+disable_hotkey 30 52 21 1179648
+
+# Turn off ⌃Space and ⌃⌥Space (switch keyboard layout)
+disable_hotkey 60 32 49 262144
+disable_hotkey 61 32 49 786432
+
 # Disable window open/close animations in AppKit apps
 defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled -bool false
 
@@ -79,8 +102,7 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 chflags nohidden ~/Library
 
 # Hide Spotlight icon from menu bar
-# sudo chmod 600 /System/Library/CoreServices/Search.bundle/Contents/MacOS/Search
-# killall SystemUIServer
+defaults -currentHost write com.apple.Spotlight MenuItemHidden -bool true
 
 # Disable Spotlight indexing for any volume that gets mounted and has not yet
 # been indexed before
