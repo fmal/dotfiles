@@ -35,7 +35,6 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
   "enableAllProjectMcpServers": true,
   "hooks": {
     "SessionStart": [
@@ -72,12 +71,16 @@
       "effortLevel": "high"
     },
     "claude-opus-5-6": {
-      "effortLevel": "xhigh"
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-6": {
+      "effortLevel": "high"
     }
   },
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "idleCompaction": false,
   "terminalProgressBarEnabled": false,
-  "voiceEnabled": false
+  "voiceEnabled": false,
+  "model": "opus"
 }
